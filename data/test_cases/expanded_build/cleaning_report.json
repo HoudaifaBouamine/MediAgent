@@ -1,0 +1,54 @@
+{
+ "input": {
+  "raw_expanded": 5000,
+  "golden": 3
+ },
+ "dropped": {
+  "no_usable_conditions": 175,
+  "no_medications": 155,
+  "case_report_treatment_history_too_long": 65,
+  "text_length_out_of_range": 128,
+  "synthetic_same_regimen": 7,
+  "near_duplicate_text": 0
+ },
+ "modified": {
+  "unknown_severity_pairs_moved": 9168,
+  "noisy_condition_items_removed": 1868
+ },
+ "output": {
+  "total": 4473,
+  "by_source": {
+   "golden_manual": 3,
+   "synthetic_guideline_vignette": 1137,
+   "augmented_clinical_notes": 3009,
+   "mtsamples": 324
+  },
+  "by_split": {
+   "dev": 451,
+   "test": 4022
+  },
+  "risk_levels": {
+   "critical": 239,
+   "low": 2583,
+   "high": 933,
+   "moderate": 718
+  },
+  "cases_with_graded_ddi": 2021,
+  "graded_ddi_pairs": 7531,
+  "ddi_severity": {
+   "major": 1186,
+   "moderate": 5382,
+   "minor": 963
+  },
+  "alias_pairs": 1130,
+  "cases_with_guideline_topic": 2020,
+  "guideline_topics": {
+   "Type 2 Diabetes": 722,
+   "Hypertension": 1029,
+   "Chronic Kidney Disease": 497,
+   "COPD": 457,
+   "Heart Failure": 519
+  },
+  "median_chars": 2670
+ }
+}

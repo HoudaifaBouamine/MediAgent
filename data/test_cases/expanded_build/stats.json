@@ -1,0 +1,35 @@
+{
+ "total": 5000,
+ "by_source": {
+  "synthetic_guideline_vignette": 1200,
+  "augmented_clinical_notes": 3176,
+  "mtsamples": 624
+ },
+ "by_split": {
+  "dev": 501,
+  "test": 4499
+ },
+ "risk_levels": {
+  "high": 1016,
+  "low": 2941,
+  "critical": 261,
+  "moderate": 782
+ },
+ "cases_with_ddi": 2849,
+ "ddi_pairs": 18845,
+ "ddi_severity": {
+  "moderate": 6019,
+  "unknown": 10396,
+  "major": 1301,
+  "minor": 1129
+ },
+ "guideline_topics": {
+  "COPD": 479,
+  "Type 2 Diabetes": 755,
+  "Heart Failure": 530,
+  "Chronic Kidney Disease": 501,
+  "Hypertension": 1089
+ },
+ "cases_with_topic": 2137,
+ "median_meds": 2
+}

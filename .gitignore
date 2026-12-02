@@ -13,3 +13,6 @@ wheels/
 data/vectorstore/
 eval/results/
 .uv/
+data/test_cases/.build_cache/
+.venv-tools/
+data/test_cases/expanded_build/raw_expanded.json
