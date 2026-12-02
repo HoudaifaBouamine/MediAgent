@@ -1,3 +1,4 @@
+import operator
 from typing import Annotated
 from typing_extensions import TypedDict
 
@@ -25,4 +26,5 @@ class MediAgentState(TypedDict):
     # -- Synthesis Agent output --
     clinical_report: ClinicalReport | None
     # -- System-wide error tracking --
-    agent_errors: list[str]
+    # appended across agents; without a reducer each agent overwrote earlier errors
+    agent_errors: Annotated[list[str], operator.add]

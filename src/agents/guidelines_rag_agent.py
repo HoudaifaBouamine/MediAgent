@@ -133,6 +133,7 @@ def guidelines_rag_agent(state: MediAgentState) -> dict:
 
     # Retrieve and rerank for each query
     all_matches: dict[str, dict] = {}  # chunk_id → best result (dedup)
+    query_errors: list[str] = []
 
     for query in queries:
         try:
@@ -146,8 +147,9 @@ def guidelines_rag_agent(state: MediAgentState) -> dict:
                     result["matched_query"] = query
                     all_matches[cid] = result
         except Exception as e:
-            # Log but don't fail — other queries may still work
-            pass
+            # Record but don't fail — other queries may still work. (Previously swallowed silently,
+            # which made embedding outages look like poor retrieval.)
+            query_errors.append(f"RAG Agent: query '{query[:60]}' failed ({type(e).__name__}: {e})")
 
     # Convert to GuidelineMatch objects
     guideline_matches = []
@@ -176,6 +178,7 @@ def guidelines_rag_agent(state: MediAgentState) -> dict:
     return {
         "guideline_matches": guideline_matches,
         "messages": [AIMessage(content="\n".join(msg_parts))],
+        "agent_errors": query_errors,
     }
 
 

@@ -10,9 +10,9 @@ print(f"Total cases: {n}")
 
 for m in ["med_recall", "med_precision", "cond_recall", "ddi_recall",
           "guideline_topic_recall", "citation_coverage"]:
-    values = [r.get(m, 0) for r in ok]
-    avg = sum(values) / len(values)
-    print(f"  {m}: {avg:.3f} ({avg:.1%})")
+    values = [r[m] for r in ok if r.get(m) is not None]  # undefined (no labels) excluded
+    avg = sum(values) / len(values) if values else 0
+    print(f"  {m}: {avg:.3f} ({avg:.1%}) n={len(values)}")
 
 # DDI-specific
 ddi_c = [r for r in ok if r["ddi_expected"] > 0]
@@ -41,8 +41,9 @@ print(f"  Max:    {max(times):.1f}s")
 print(f"  P95:    {ts[int(n*0.95)]:.1f}s")
 
 # Risk level
-risk_match = sum(1 for r in ok if r.get("risk_level_match"))
-print(f"\nRisk level match: {risk_match}/{n} ({risk_match/n:.1%})")
+risk_def = [r for r in ok if r.get("risk_level_match") is not None]
+risk_match = sum(1 for r in risk_def if r["risk_level_match"])
+print(f"\nRisk level match: {risk_match}/{len(risk_def)} ({risk_match/max(len(risk_def),1):.1%})")
 
 # Edge cases
 zero_recs = sum(1 for r in ok if r.get("total_recommendations", 0) == 0)
